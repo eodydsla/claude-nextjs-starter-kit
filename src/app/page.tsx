@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 import { ModeToggle } from "@/components/mode-toggle";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -18,6 +18,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 const features = [
   {
@@ -93,28 +94,18 @@ export default function Home() {
             쓰지 말고 바로 기능부터 만드세요.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button
-              size="lg"
-              render={
-                <a href="#start">
-                  시작하기
-                  <ArrowRightIcon data-icon="inline-end" />
-                </a>
-              }
-            />
-            <Button
-              size="lg"
-              variant="outline"
-              render={
-                <a
-                  href="https://nextjs.org/docs"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  문서 보기
-                </a>
-              }
-            />
+            <a href="#start" className={cn(buttonVariants({ size: "lg" }))}>
+              시작하기
+              <ArrowRightIcon data-icon="inline-end" />
+            </a>
+            <a
+              href="https://nextjs.org/docs"
+              target="_blank"
+              rel="noreferrer"
+              className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
+            >
+              문서 보기
+            </a>
           </div>
         </section>
 
